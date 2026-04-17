@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade 10 Classmates System</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #fbc08d; display: flex; justify-content: center; padding: 40px; }
+        .container { width: 100%; max-width: 800px; background: rgb(245, 214, 196); padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, p { text-align: center; }
+        input { width: 97%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .button-group { display: flex; gap: 10px; margin-top: 15px; }
+        button { flex: 1; padding: 12px; border: none; border-radius: 5px; color: white; cursor: pointer; font-weight: bold; }
+        #add-btn { background: #007bff; }
+        #show-btn { background: #198754; }
+        #list-container { margin-top: 30px; padding: 20px; border: 1px solid #eee; border-radius: 8px; background: #fafafa; }
+        .intro-text { border-bottom: 1px solid #eee; padding: 5px 0; color: #444; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Grade 10 Classmates System</h1>
+    
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="section" placeholder="Section">
+    <input type="text" id="subject" placeholder="Favorite Subject">
+
+    <div class="button-group">
+        <button id="add-btn" py-click="add_classmate">Add Classmate</button>
+        <button id="show-btn" py-click="display_list">Show List</button>
+    </div>
+
+    <div id="list-container">
+        <h3> Classmate List</h3>
+        <div id="output"></div>
+    </div>
+</div>
+
+<py-script>
+from pyscript import document
+
+class Classmate:
+    def __init__(self, name, section, subject):
+        self.name = name
+        self.section = section
+        self.subject = subject
+
+    def introduce(self):
+        return f"Hi! I am {self.name} from {self.section}. My favorite subject is {self.subject}."
+
+# Simple list with the required initial 5 classmates
+classmates_list = [
+    Classmate("Kristine", "Amethyst", "Math"),
+    Classmate("Jean", "Amethyst", "Science"),
+    Classmate("Hariette", "Amethyst", "English"),
+    Classmate("Jubilee", "Amethyst", "Math"),
+    Classmate("Vivian", "Amethyst", "History")
+]
+
+def add_classmate(event):
+    # Get inputs directly
+    n = document.querySelector("#name")
+    s = document.querySelector("#section")
+    f = document.querySelector("#subject")
+
+    if n.value and s.value and f.value:
+        classmates_list.append(Classmate(n.value, s.value, f.value))
+        n.value = s.value = f.value = "" # Clear all inputs
+    
+def display_list(event):
+    out = document.querySelector("#output")
+    out.innerHTML = "" # Clear previous list
+    
+    for person in classmates_list:
+        div = document.createElement("div")
+        div.className = "intro-text"
+        div.innerText = person.introduce()
+        out.appendChild(div)
+</py-script>
+
+</body>
+</html>
